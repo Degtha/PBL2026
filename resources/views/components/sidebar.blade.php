@@ -1,5 +1,5 @@
 <aside id="sidebar"
-       class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-gradient-to-b from-emerald-900 via-emerald-800 to-teal-900 text-white shadow-xl transition-transform duration-200 lg:translate-x-0">
+       class="peer group fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-gradient-to-b from-emerald-900 via-emerald-800 to-teal-900 text-white shadow-xl transition-transform duration-300 ease-in-out lg:-translate-x-[calc(100%-12px)] lg:hover:translate-x-0">
 
     {{-- Brand --}}
     <div class="flex items-center gap-3 px-6 py-6">
@@ -23,9 +23,19 @@
             Beranda
         </x-navlink>
 
+        <x-navlink href="/akun" :active="request()->is('akun*')"
+           icon="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z">
+            Akun
+        </x-navlink>
+
         <x-navlink href="/wisatawan" :active="request()->is('wisatawan*')"
                    icon="M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4.5 20a7.5 7.5 0 0 1 15 0">
             Data Wisatawan
+        </x-navlink>
+
+        <x-navlink href="/lokasi" :active="request()->is('lokasi*')"
+           icon="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z">
+            Lokasi Spa
         </x-navlink>
 
         <x-navlink href="/pemantauan" :active="request()->is('pemantauan*')"
@@ -44,9 +54,5 @@
         </x-navlink>
     </nav>
 
-    {{-- Info sensor --}}
-    <div class="m-4 rounded-2xl bg-white/10 p-4 text-xs text-emerald-100 ring-1 ring-white/15">
-        <p class="font-semibold text-white">Sensor Terintegrasi</p>
-        <p class="mt-1 leading-relaxed text-emerald-100/80">Grove-GSR &middot; MAX30102 &middot; MAX30205 &middot; ESP32</p>
-    </div>
+
 </aside>

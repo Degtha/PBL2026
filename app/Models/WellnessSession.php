@@ -13,7 +13,7 @@ class WellnessSession extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
+        'device_id',
         'nama_wisatawan',
         'lokasi_resort',
         'tanggal_sesi',
@@ -24,9 +24,9 @@ class WellnessSession extends Model
         'tanggal_sesi' => 'date',
     ];
 
-    public function user(): BelongsTo
+    public function device()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Device::class);
     }
 
     public function sensorLogs(): HasMany

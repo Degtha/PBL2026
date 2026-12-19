@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\SensorLog;
+use App\Models\Device;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class PerangkatController extends Controller
 {
@@ -11,40 +13,53 @@ class PerangkatController extends Controller
     {
         $terakhir = SensorLog::latest('recorded_at')->first();
 
-        // Perangkat dianggap online bila mengirim data dalam 10 menit terakhir.
         $online = $terakhir && $terakhir->recorded_at->gt(now()->subMinutes(10));
 
-        $perangkat = [
-            [
-                'nama' => 'ESP32 DevKit',
-                'fungsi' => 'Mikrokontroler & gateway Wi-Fi',
-                'pembacaan' => $online ? 'Mengirim data' : 'Tidak ada data',
-                'protokol' => 'HTTP / MQTT via Wi-Fi',
-            ],
-            [
-                'nama' => 'MAX30102',
-                'fungsi' => 'Detak jantung (Heart Rate)',
-                'pembacaan' => $terakhir ? $terakhir->detak_jantung.' BPM' : '-',
-                'protokol' => 'I2C',
-            ],
-            [
-                'nama' => 'MAX30205',
-                'fungsi' => 'Suhu kulit (Skin Temperature)',
-                'pembacaan' => $terakhir ? number_format($terakhir->suhu_kulit, 2).' °C' : '-',
-                'protokol' => 'I2C',
-            ],
-            [
-                'nama' => 'Grove-GSR',
-                'fungsi' => 'Respons resistansi kulit (EDA)',
-                'pembacaan' => $terakhir ? number_format($terakhir->gsr_eda, 2).' µS' : '-',
-                'protokol' => 'Analog (ADC)',
-            ],
-        ];
+        $device = Device::latest()->paginate(5);
 
         return view('perangkat.index', [
-            'perangkat' => $perangkat,
+            'perangkat' => $device,
             'online' => $online,
-            'terakhir' => $terakhir,
         ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'device_name'     => ['required', 'string', 'max:255'],
+            'esp32_topic'     => ['required', 'string', 'max:255'],
+            'gsr_topic'       => ['required', 'string', 'max:255'],
+            'heartrate_topic' => ['required', 'string', 'max:255'],
+            'temp_topic'      => ['required', 'string', 'max:255'],
+        ]);
+
+        $device = Device::create($validated);
+
+        return redirect()->route('perangkat.index')
+            ->with('Sukses', $device->device_name . ' berhasil ditambahkan');
+    }
+
+    public function update(Request $request, Device $perangkat)
+    {
+        $validated = $request->validate([
+            'device_name'     => ['required', 'string', 'max:255'],
+            'esp32_topic'     => ['required', 'string', 'max:255'],
+            'gsr_topic'       => ['required', 'string', 'max:255'],
+            'heartrate_topic' => ['required', 'string', 'max:255'],
+            'temp_topic'      => ['required', 'string', 'max:255'],
+        ]);
+
+        $perangkat->update($validated);
+
+        return redirect()->route('perangkat.index')
+            ->with('Sukses', $perangkat->device_name . ' berhasil diperbarui');
+    }
+
+    public function destroy(Device $perangkat)
+    {
+        $perangkat->delete();
+
+        return redirect()->route('perangkat.index')
+            ->with('Sukses', $perangkat->device_name . ' berhasil dihapus');
     }
 }
