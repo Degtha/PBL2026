@@ -173,10 +173,6 @@
 
                     <dl class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm">
                         <div class="flex justify-between">
-                            <dt class="text-slate-500">LED BUILTIN</dt>
-                            <dd class="font-semibold text-slate-800">-</dd>
-                        </div>
-                        <div class="flex justify-between">
                             <dt class="text-slate-500">Topic</dt>
                             <dd class="font-semibold text-slate-800">{{$device["esp32_topic"]}}</dd>
                         </div>
@@ -374,7 +370,7 @@
             console.log(devices);
 
             // Ganti dengan IP lokal komputer/server Mosquitto Anda
-            const brokerUrl = 'ws://172.19.150.10:9001';
+            const brokerUrl = 'ws://10.67.112.10:9001';
 
             const client = mqtt.connect(brokerUrl, {
                 clientId: 'laravel_dashboard_' + Math.random().toString(16).substr(2, 8)
